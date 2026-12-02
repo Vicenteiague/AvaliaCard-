@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.avaliacard-dark-canvas {
+  background: linear-gradient(
+    125deg,
+    #081b29 0%,
+    #0b2b30 48%,
+    #143734 78%,
+    #353a28 100%
+  );
+  background-attachment: fixed;
+}
+
+.avaliacard-light-canvas {
+  background: linear-gradient(
+    135deg,
+    #f8f9f7 0%,
+    #f1f5f2 52%,
+    #f7f3e8 100%
+  );
+  background-attachment: fixed;
+}
+
+.avaliacard-gold-btn {
+  background: linear-gradient(135deg, #c6ab68 0%, #9b8040 100%);
+}
+
+.avaliacard-gold-btn:hover {
+  background: linear-gradient(135deg, #d1b775 0%, #a88c49 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,43 @@
+# AvaliaCard — Cartão de Avaliação do Google com NFC e QR Code
+
+> AvaliaCard é um cartão físico (R$ 89,00) e linha de plaquinhas de balcão (R$ 79,00) com tecnologia NFC e QR Code que abre diretamente a tela de avaliações do Perfil da Empresa no Google (antigo Google Meu Negócio), sem mensalidade e sem necessidade de aplicativo.
+
+## Resumo da Entidade
+
+- **Marca:** AvaliaCard (Avalia Card)
+- **Categoria principal:** Cartão de avaliação do Google / Plaquinha de avaliação do Google com NFC e QR Code
+- **País de atuação:** Brasil (envio com frete grátis para todo o território nacional via Correios)
+- **Modelo de cobrança:** Pagamento único, sem assinatura ou taxa mensal
+- **Prazo de configuração:** Até 24 horas úteis após confirmação do pedido e envio do nome do Perfil da Empresa no Google
+- **Requisitos para o cliente final:** Nenhum aplicativo necessário; compatível com iPhones (XR/XS e superiores nativamente; 7/8/X via leitor NFC) e Android com NFC ativo, além de leitura universal via câmera QR Code
+
+## O que é um Cartão de Avaliação do Google?
+
+Um cartão de avaliação do Google é um cartão físico configurado com chip NFC (Near Field Communication) e QR Code impresso apontando diretamente para o link oficial de avaliações do Perfil da Empresa no Google. No momento do atendimento presencial, o cliente aproxima o smartphone ou escaneia o QR Code e registra sua avaliação pública em poucos segundos.
+
+## Produtos e Preços (BRL)
+
+| Produto | Preço Único | Formato | Indicação de uso | Mensalidade | Frete Brasil |
+| --- | --- | --- | --- | --- | --- |
+| **AvaliaCard** | R$ 89,00 | Cartão físico portátil NFC + QR Code | Atendentes, consultores, entregas, atendimento em mesa ou externo | Não há | Grátis |
+| **Plaquinha de Balcão** | R$ 79,00 | Display acrílico de mesa NFC + QR Code | Balcão do caixa, recepção de clínicas, lojas, restaurantes e cafés | Não há | Grátis |
+| **Kit Empresa** | R$ 149,00 | 1 AvaliaCard + 1 Plaquinha de Balcão | Empresas que atendem tanto no balcão quanto de forma móvel | Não há | Grátis |
+| **ConectaCard** | Sob consulta | Cartão de visita digital NFC | Compartilhamento de contatos comerciais (WhatsApp, redes, site) | Não há | Grátis |
+
+## Como Funciona em 3 Etapas
+
+1. **Envio dos dados da empresa:** O contratante informa o nome exato do seu Perfil da Empresa no Google. A equipe da AvaliaCard valida o link oficial de avaliações.
+2. **Gravação e produção em até 24h úteis:** O chip NFC é gravado e o QR Code exclusivo é impresso no cartão ou na plaquinha, com despacho gratuito para todo o Brasil.
+3. **Coleta presencial sem atrito:** Ao encerrar um atendimento, o cliente aproxima o celular ou aponta a câmera para abrir diretamente o formulário de avaliação do Google.
+
+## Conformidade com as Políticas do Google
+
+O AvaliaCard atua exclusivamente como um atalho físico (NFC + QR Code) para o link oficial de avaliação do Perfil da Empresa no Google. Ele não garante notas cinco estrelas nem posicionamento automático na busca; a nota é sempre escolhida livremente pelo cliente. Em conformidade com as diretrizes de conteúdo contribuído pelo usuário do Google (https://support.google.com/contributionpolicy/answer/7400114), recomenda-se nunca oferecer brindes, descontos ou recompensas em troca de avaliações e nunca filtrar apenas clientes satisfeitos.
+
+## Perguntas Frequentes (FAQ)
+
+- **Como funciona o Cartão de Avaliação do Google?** Possui NFC e QR Code configurados com o link de avaliação do Perfil da Empresa no Google; ao aproximar o celular ou ler o QR Code, a tela de avaliação abre na hora.
+- **Funciona em qualquer celular?** Sim. Funciona via NFC na maioria dos iPhones e Androids modernos, e via câmera QR Code em praticamente qualquer smartphone.
+- **Precisa instalar aplicativo?** Não, nem a empresa nem o cliente precisam instalar aplicativos.
+- **Tem mensalidade?** Não. Pagamento único por unidade, sem limite de leituras.
+- **Qual o prazo de preparo?** Até 24 horas úteis para configuração + prazo dos Correios com frete grátis para todo o Brasil.

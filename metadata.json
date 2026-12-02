@@ -1,0 +1,6 @@
+{
+  "name": "AvaliaCard",
+  "description": "Cartão e plaquinha de avaliação do Google com tecnologia NFC e QR Code para empresas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
