@@ -1,10 +1,27 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --bg-obsidian: #030305;
+  --surface-elevated: #09090b;
+  --surface-panel: #111115;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #fafafa;
+    color: #09090b;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    background-color: var(--bg-obsidian);
+    color: #fafafa;
   }
 
   h1,
@@ -14,42 +31,161 @@
   }
 }
 
-.font-serif-display {
-  font-family: 'Playfair Display', Georgia, serif;
+.font-serif-accent {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
 }
 
-.avaliacard-dark-canvas {
+.font-mono-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Textura Film Grain Cinematográfica (~2.5% opacidade) */
+.cinema-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Grade de perspectiva sutil no Hero com máscara radial */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
+}
+
+.dark .hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+}
+
+/* Orbes volumétricos lentos (Aurora) */
+@keyframes auroraDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes auroraDriftReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 20px, 0) scale(1.05);
+  }
+}
+
+.animate-aurora-slow {
+  animation: auroraDrift 16s ease-in-out infinite;
+}
+
+.animate-aurora-reverse {
+  animation: auroraDriftReverse 20s ease-in-out infinite;
+}
+
+/* Feixe de luz (shimmer/sheen) para botões primários táteis */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-20deg);
   background: linear-gradient(
-    125deg,
-    #081b29 0%,
-    #0b2b30 48%,
-    #143734 78%,
-    #353a28 100%
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
   );
-  background-attachment: fixed;
+  transition: transform 0.7s var(--ease-cinematic);
+  pointer-events: none;
 }
 
-.avaliacard-light-canvas {
-  background: linear-gradient(
-    135deg,
-    #f8f9f7 0%,
-    #f1f5f2 52%,
-    #f7f3e8 100%
+.btn-sheen:hover::after {
+  transform: translateX(120%) skewX(-20deg);
+}
+
+/* Efeito Cursor Spotlight em tempo real nos cards */
+.spotlight-card {
+  position: relative;
+  --mouse-x: 50%;
+  --mouse-y: 0%;
+}
+
+.spotlight-card .spotlight-surface {
+  background: radial-gradient(
+    480px circle at var(--mouse-x) var(--mouse-y),
+    rgba(99, 102, 241, 0.1),
+    transparent 65%
   );
-  background-attachment: fixed;
 }
 
-.avaliacard-gold-btn {
-  background: linear-gradient(135deg, #c6ab68 0%, #9b8040 100%);
+.dark .spotlight-card .spotlight-surface {
+  background: radial-gradient(
+    520px circle at var(--mouse-x) var(--mouse-y),
+    rgba(129, 140, 248, 0.14),
+    rgba(212, 175, 55, 0.04) 40%,
+    transparent 70%
+  );
 }
 
-.avaliacard-gold-btn:hover {
-  background: linear-gradient(135deg, #d1b775 0%, #a88c49 100%);
+.spotlight-card .spotlight-border {
+  background: radial-gradient(
+    320px circle at var(--mouse-x) var(--mouse-y),
+    rgba(99, 102, 241, 0.45),
+    transparent 68%
+  );
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  padding: 1px;
+}
+
+.dark .spotlight-card .spotlight-border {
+  background: radial-gradient(
+    360px circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, 0.38),
+    rgba(129, 140, 248, 0.35) 45%,
+    transparent 72%
+  );
+}
+
+/* Marca d'água monumental no rodapé com máscara vertical */
+.footer-watermark {
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 65%, transparent 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-aurora-slow,
+  .animate-aurora-reverse {
+    animation: none;
   }
 
   *,

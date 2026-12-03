@@ -23,7 +23,7 @@ export function ProductMediaCard({
   return (
     <figure className={figureClass}>
       <div
-        className={`relative ${aspectClass} w-full overflow-hidden rounded-2xl border border-slate-900/10 dark:border-white/10 bg-slate-100 dark:bg-[#091820]`}
+        className={`relative ${aspectClass} w-full overflow-hidden rounded-2xl border border-zinc-900/10 dark:border-white/[0.08] bg-zinc-100 dark:bg-[#0c0d12]`}
       >
         {!hasError ? (
           <img
@@ -34,16 +34,17 @@ export function ProductMediaCard({
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#0d2730] to-[#1a3c35] p-6 text-center text-white">
-            <Wifi className="h-7 w-7 rotate-90 text-[#c3a55c]" aria-hidden="true" />
-            <span className="font-serif-display text-lg font-medium">
-              {fallbackTitle}
-            </span>
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#0d0e14] to-[#171926] p-6 text-center text-white">
+            <Wifi
+              className="h-7 w-7 rotate-90 text-indigo-400"
+              aria-hidden="true"
+            />
+            <span className="font-serif-accent text-xl">{fallbackTitle}</span>
           </div>
         )}
       </div>
       {caption && (
-        <figcaption className="mt-3 text-xs text-slate-600 dark:text-slate-400">
+        <figcaption className="mt-3 text-xs text-zinc-600 dark:text-zinc-400">
           {caption}
         </figcaption>
       )}
