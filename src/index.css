@@ -1,27 +1,23 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-obsidian: #030305;
-  --surface-elevated: #09090b;
-  --surface-panel: #111115;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --bg-deep: #050507;
+  --surface-glass: rgba(13, 15, 22, 0.72);
+  --pearl: #f5f6fa;
+  --silver: #9ca3af;
+  --electric-blue: #3b82f6;
+  --soft-gold: #d4af37;
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #fafafa;
-    color: #09090b;
+    background-color: var(--bg-deep);
+    color: var(--pearl);
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  html.dark {
-    background-color: var(--bg-obsidian);
-    color: #fafafa;
   }
 
   h1,
@@ -31,18 +27,12 @@
   }
 }
 
-.font-serif-accent {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-}
-
-.font-mono-label {
+.font-mono-tech {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Textura Film Grain Cinematográfica (~2.5% opacidade) */
-.cinema-grain::before {
+/* Textura sutil editorial (film grain ~2.5% opacidade) */
+.editorial-grain::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -52,106 +42,130 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* Grade de perspectiva sutil no Hero com máscara radial */
-.hero-grid-bg {
+/* Grade espacial sutil com máscara radial */
+.spatial-grid {
   background-image:
-    linear-gradient(to right, rgba(9, 9, 11, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 9, 11, 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 30%, transparent 100%);
 }
 
-.dark .hero-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+/* Gradiente azul elétrico + dourado suave */
+.text-electric-gold {
+  background: linear-gradient(110deg, #60a5fa 0%, #3b82f6 38%, #e5c158 78%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Orbes volumétricos lentos (Aurora) */
-@keyframes auroraDrift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(28px, -18px, 0) scale(1.06);
-  }
-}
-
-@keyframes auroraDriftReverse {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-24px, 20px, 0) scale(1.05);
-  }
-}
-
-.animate-aurora-slow {
-  animation: auroraDrift 16s ease-in-out infinite;
-}
-
-.animate-aurora-reverse {
-  animation: auroraDriftReverse 20s ease-in-out infinite;
-}
-
-/* Feixe de luz (shimmer/sheen) para botões primários táteis */
-.btn-sheen {
+/* Botões táteis (min 48px, radius 14px, 250-350ms, hover lift + brilho, active scale 0.98) */
+.btn-luxury-primary {
   position: relative;
   overflow: hidden;
+  min-height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #b8942e 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 12px 32px -10px rgba(59, 130, 246, 0.45);
+  transition:
+    transform 300ms var(--ease-luxury),
+    box-shadow 300ms var(--ease-luxury),
+    opacity 250ms ease;
 }
 
-.btn-sheen::after {
+.btn-luxury-primary::after {
   content: "";
   position: absolute;
   inset: 0;
-  transform: translateX(-110%) skewX(-20deg);
+  transform: translateX(-115%) skewX(-18deg);
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0.34) 50%,
     transparent 100%
   );
-  transition: transform 0.7s var(--ease-cinematic);
+  transition: transform 650ms var(--ease-luxury);
   pointer-events: none;
 }
 
-.btn-sheen:hover::after {
-  transform: translateX(120%) skewX(-20deg);
+.btn-luxury-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 16px 38px -8px rgba(59, 130, 246, 0.55),
+    0 0 24px -6px rgba(212, 175, 55, 0.35);
 }
 
-/* Efeito Cursor Spotlight em tempo real nos cards */
-.spotlight-card {
+.btn-luxury-primary:hover:not(:disabled)::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+.btn-luxury-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-luxury-primary:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn-luxury-secondary {
+  min-height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f5f6fa;
+  backdrop-filter: blur(12px);
+  transition:
+    transform 300ms var(--ease-luxury),
+    background-color 280ms ease,
+    border-color 280ms ease;
+}
+
+.btn-luxury-secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.btn-luxury-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Cards com borda 1px rgba(255,255,255,0.08) + cursor spotlight */
+.luxury-card {
   position: relative;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(17, 19, 27, 0.8) 0%, rgba(10, 11, 16, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 24px 60px -28px rgba(0, 0, 0, 0.85);
   --mouse-x: 50%;
   --mouse-y: 0%;
 }
 
-.spotlight-card .spotlight-surface {
+.luxury-card .card-spotlight {
   background: radial-gradient(
-    480px circle at var(--mouse-x) var(--mouse-y),
-    rgba(99, 102, 241, 0.1),
-    transparent 65%
+    440px circle at var(--mouse-x) var(--mouse-y),
+    rgba(59, 130, 246, 0.14),
+    rgba(212, 175, 55, 0.07) 42%,
+    transparent 72%
   );
 }
 
-.dark .spotlight-card .spotlight-surface {
-  background: radial-gradient(
-    520px circle at var(--mouse-x) var(--mouse-y),
-    rgba(129, 140, 248, 0.14),
-    rgba(212, 175, 55, 0.04) 40%,
-    transparent 70%
-  );
-}
-
-.spotlight-card .spotlight-border {
+.luxury-card .card-border-glow {
   background: radial-gradient(
     320px circle at var(--mouse-x) var(--mouse-y),
-    rgba(99, 102, 241, 0.45),
-    transparent 68%
+    rgba(96, 165, 250, 0.55),
+    rgba(212, 175, 55, 0.42) 48%,
+    transparent 74%
   );
+  padding: 1px;
   mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -160,32 +174,11 @@
     linear-gradient(#fff 0 0);
   mask-composite: exclude;
   -webkit-mask-composite: xor;
-  padding: 1px;
-}
-
-.dark .spotlight-card .spotlight-border {
-  background: radial-gradient(
-    360px circle at var(--mouse-x) var(--mouse-y),
-    rgba(255, 255, 255, 0.38),
-    rgba(129, 140, 248, 0.35) 45%,
-    transparent 72%
-  );
-}
-
-/* Marca d'água monumental no rodapé com máscara vertical */
-.footer-watermark {
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 65%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 65%, transparent 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .animate-aurora-slow,
-  .animate-aurora-reverse {
-    animation: none;
   }
 
   *,
