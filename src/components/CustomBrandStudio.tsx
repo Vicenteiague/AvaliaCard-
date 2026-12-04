@@ -6,7 +6,7 @@ import {
 } from '../data/reviewCardData';
 import { SpotlightSurface } from './SpotlightSurface';
 
-const AVALIACARD_IMAGE_SRC = '/assets/aistudio/avaliacard-main_e0c9a732.png';
+const AVALIEFACIL_IMAGE_SRC = '/assets/aistudio/avaliacard-main_e0c9a732.png';
 
 export function CustomBrandStudio() {
   const [selectedFinishId, setSelectedFinishId] = useState<string>('obsidian');
@@ -21,7 +21,7 @@ export function CustomBrandStudio() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      {/* Mockup realista em perspectiva exibindo o AvaliaCard oficial */}
+      {/* Mockup realista em perspectiva exibindo o AvalieFacil oficial */}
       <div className="lg:col-span-6 flex flex-col items-center">
         <div
           className="relative w-full max-w-[330px] py-4"
@@ -45,8 +45,8 @@ export function CustomBrandStudio() {
             <div className="relative overflow-hidden rounded-[25px] bg-[#040406]">
               {!imageError ? (
                 <img
-                  src={AVALIACARD_IMAGE_SRC}
-                  alt={`AvaliaCard configurado para ${displayBrand} no acabamento ${finish.name}`}
+                  src={AVALIEFACIL_IMAGE_SRC}
+                  alt={`AvalieFacil configurado para ${displayBrand} no acabamento ${finish.name}`}
                   referrerPolicy="no-referrer"
                   onError={() => setImageError(true)}
                   className="block w-full h-auto object-cover"
@@ -58,7 +58,7 @@ export function CustomBrandStudio() {
                     style={{ color: finish.accentHex }}
                     aria-hidden="true"
                   />
-                  <p className="text-xl font-bold text-[#F5F6FA]">AvaliaCard™</p>
+                  <p className="text-xl font-bold text-[#F5F6FA]">AvalieFacil™</p>
                   <p className="text-xs text-zinc-400">{displayBrand}</p>
                 </div>
               )}
@@ -84,7 +84,7 @@ export function CustomBrandStudio() {
               htmlFor="custom-brand-input"
               className="block text-sm font-medium text-[#F5F6FA] mb-2"
             >
-              Nome da empresa vinculada ao AvaliaCard
+              Nome da empresa vinculada ao AvalieFacil
             </label>
             <input
               id="custom-brand-input"

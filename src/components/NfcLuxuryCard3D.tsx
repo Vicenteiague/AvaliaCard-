@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { Wifi } from 'lucide-react';
 import { EASE_LUXURY } from '../data/reviewCardData';
 
-const AVALIACARD_IMAGE_SRC = '/assets/aistudio/avaliacard-main_e0c9a732.png';
+const AVALIEFACIL_IMAGE_SRC = '/assets/aistudio/avaliacard-main_e0c9a732.png';
 
 export function NfcLuxuryCard3D() {
   const [tilt, setTilt] = useState({
@@ -51,7 +51,7 @@ export function NfcLuxuryCard3D() {
         }}
       />
 
-      {/* Moldura 3D física com a arte oficial do AvaliaCard */}
+      {/* Moldura 3D física com a arte oficial do AvalieFacil */}
       <div
         className="relative rounded-[26px] p-[1px] shadow-[0_38px_90px_-20px_rgba(0,0,0,0.9)]"
         style={{
@@ -64,8 +64,8 @@ export function NfcLuxuryCard3D() {
         <div className="relative overflow-hidden rounded-[25px] bg-[#040406]">
           {!imageError ? (
             <img
-              src={AVALIACARD_IMAGE_SRC}
-              alt="AvaliaCard — cartão de avaliações do Google com NFC e QR Code"
+              src={AVALIEFACIL_IMAGE_SRC}
+              alt="AvalieFacil — cartão de avaliações do Google com NFC e QR Code"
               referrerPolicy="no-referrer"
               onError={() => setImageError(true)}
               className="block w-full h-auto object-cover"
@@ -76,7 +76,7 @@ export function NfcLuxuryCard3D() {
                 className="h-8 w-8 rotate-90 text-[#E5C158]"
                 aria-hidden="true"
               />
-              <p className="text-xl font-bold text-[#F5F6FA]">AvaliaCard™</p>
+              <p className="text-xl font-bold text-[#F5F6FA]">AvalieFacil™</p>
               <p className="text-xs text-zinc-400">
                 Cartão de avaliações do Google
               </p>

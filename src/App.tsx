@@ -81,19 +81,35 @@ export default function App() {
           <div className="relative z-10 w-full max-w-[1280px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
             <div className="lg:col-span-7 text-left">
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, ease: EASE_LUXURY }}
-                className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 mb-7 backdrop-blur-md"
+                transition={{ duration: 0.6, ease: EASE_LUXURY }}
+                className="mb-6 inline-block overflow-hidden rounded-2xl border border-white/10 bg-black px-4 pt-2 shadow-[0_14px_36px_-12px_rgba(0,0,0,0.8)]"
               >
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full bg-[#D4AF37]"
+                <img
+                  src="/assets/aistudio/file_00000000c094820ea718e05b6a4a67ff_9672c6b7.png"
+                  alt="Logo AvalieFacil — cartão de avaliações do Google"
+                  referrerPolicy="no-referrer"
+                  className="block w-[220px] sm:w-[255px] h-auto object-contain -mb-[24%]"
                 />
-                <span className="text-xs font-medium tracking-wide text-zinc-200">
-                  A nova experiência em avaliações
-                </span>
               </motion.div>
+
+              <div>
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, ease: EASE_LUXURY }}
+                  className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 mb-7 backdrop-blur-md"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full bg-[#D4AF37]"
+                  />
+                  <span className="text-xs font-medium tracking-wide text-zinc-200">
+                    A nova experiência em avaliações
+                  </span>
+                </motion.div>
+              </div>
 
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
@@ -113,8 +129,8 @@ export default function App() {
                 transition={{ duration: 0.8, delay: 0.16, ease: EASE_LUXURY }}
                 className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-xl mb-9"
               >
-                Com o Google Review Card físico ou digital, seu cliente aproxima
-                o celular, abre o perfil da empresa no Google e deixa uma
+                Com o AvalieFacil Card físico ou digital, seu cliente aproxima o
+                celular, abre o perfil da empresa no Google e deixa uma
                 avaliação em poucos segundos.
               </motion.p>
 

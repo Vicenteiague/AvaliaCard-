@@ -46,7 +46,7 @@ export function Navbar({ onOpenRequest }: NavbarProps) {
             <Wifi className="h-4 w-4 rotate-90 text-[#E5C158]" />
           </span>
           <span>
-            Google Review{' '}
+            AvalieFacil{' '}
             <span className="text-electric-gold font-bold">Card</span>
           </span>
         </a>
