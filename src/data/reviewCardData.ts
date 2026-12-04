@@ -1,4 +1,8 @@
 export const EASE_LUXURY: [number, number, number, number] = [0.16, 1, 0.3, 1];
+// Cole entre as aspas abaixo o seu Link de Pagamento criado no app da InfinitePay
+// Exemplo: 'https://link.infinitepay.io/sualoja/89,00'
+export const INFINITEPAY_CHECKOUT_URL =
+  'https://checkout.infinitepay.io/startmktlocal/zLN6JONgIL';
 
 export interface NavLinkItem {
   label: string;

@@ -12,6 +12,7 @@ import {
   Smartphone,
   Sparkles,
   TrendingUp,
+  Truck,
   Wifi,
 } from 'lucide-react';
 import {
@@ -19,6 +20,7 @@ import {
   COMPARISON_ROWS,
   EASE_LUXURY,
   EXAMPLE_TESTIMONIALS,
+  INFINITEPAY_CHECKOUT_URL,
   SIMPLICITY_STEPS,
   SOCIAL_METRICS,
   type BenefitIconKey,
@@ -582,8 +584,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* 10. CTA FINAL */}
-        <section className="relative py-[72px] lg:py-[120px] px-6 lg:px-12 border-t border-white/[0.08] overflow-hidden">
+        {/* 10. CTA FINAL — CARD DE PREÇO + BOTÃO DE CADASTRO */}
+        <section
+          id="oferta"
+          className="relative py-[72px] lg:py-[120px] px-6 lg:px-12 border-t border-white/[0.08] overflow-hidden"
+        >
           {/* Raio de luz cinematográfico decorativo */}
           <div
             aria-hidden="true"
@@ -601,7 +606,7 @@ export default function App() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.8, ease: EASE_LUXURY }}
             className="relative z-10 max-w-4xl mx-auto text-center"
           >
@@ -609,25 +614,99 @@ export default function App() {
               Comece hoje mesmo
             </p>
             <h2
-              className="font-bold tracking-[-0.035em] leading-[1.06] text-[#F5F6FA] mb-5"
-              style={{ fontSize: 'clamp(2.1rem, 4.4vw, 3.6rem)' }}
+              className="font-bold tracking-[-0.035em] leading-[1.06] text-[#F5F6FA] mb-10"
+              style={{ fontSize: 'clamp(2rem, 4.2vw, 3.4rem)' }}
             >
               Transforme cada visita em{' '}
               <span className="text-electric-gold">reputação.</span>
             </h2>
-            <p className="text-base sm:text-lg text-zinc-300 max-w-xl mx-auto leading-relaxed mb-9">
-              Receba seu Google Review Card configurado com a identidade da sua
-              marca e pronto para coletar avaliações reais com um toque.
-            </p>
 
-            <button
-              type="button"
-              onClick={() => setRequestModalOpen(true)}
-              className="btn-luxury-primary inline-flex items-center justify-center gap-2.5 px-8 text-base font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
+            {/* Card de Preço inspirado na referência */}
+            <SpotlightSurface
+              featured
+              className="mx-auto max-w-[440px] p-8 sm:p-10 text-center"
             >
-              <span>Solicitar meu cartão</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+              <h3 className="font-bold tracking-[-0.02em] text-xl sm:text-2xl uppercase text-[#F5F6FA] leading-snug">
+                Quero o Meu
+                <br />
+                Review Card
+              </h3>
+
+              <p className="mt-7 font-mono-tech text-xs uppercase tracking-[0.2em] text-zinc-300">
+                1 Unidade
+              </p>
+
+              <div className="mt-2 flex items-baseline justify-center gap-0.5 tabular-nums">
+                <span className="text-5xl sm:text-6xl font-bold tracking-tight text-[#D4AF37]">
+                  R$89
+                </span>
+                <span className="text-2xl sm:text-3xl font-bold text-[#D4AF37]">
+                  ,00
+                </span>
+              </div>
+
+              <p className="mt-4 text-sm text-zinc-300 leading-relaxed max-w-[260px] mx-auto">
+                Leve apenas uma unidade pelo valor normal
+              </p>
+
+              <div className="mt-6 inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.05] px-6 py-2.5 text-sm font-medium text-[#E5C158]">
+                Frete Grátis
+              </div>
+
+              <div className="mt-7 grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-6 text-left">
+                <div className="flex items-center justify-center gap-2.5 text-xs text-zinc-200">
+                  <Truck
+                    className="h-4 w-4 shrink-0 text-[#D4AF37]"
+                    aria-hidden="true"
+                  />
+                  <span className="leading-tight">Entrega rápida</span>
+                </div>
+                <div className="flex items-center justify-center gap-2.5 text-xs text-zinc-200">
+                  <ShieldCheck
+                    className="h-4 w-4 shrink-0 text-[#60A5FA]"
+                    aria-hidden="true"
+                  />
+                  <span className="leading-tight">Compra segura</span>
+                </div>
+              </div>
+
+              <div className="mt-7 space-y-3">
+                {INFINITEPAY_CHECKOUT_URL.startsWith('http') ? (
+                  <a
+                    href={INFINITEPAY_CHECKOUT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-luxury-primary w-full inline-flex items-center justify-center gap-2 px-6 text-sm sm:text-base font-bold tracking-wide uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
+                  >
+                    <span>Quero 1 Cartão</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setRequestModalOpen(true)}
+                    className="btn-luxury-primary w-full inline-flex items-center justify-center gap-2 px-6 text-sm sm:text-base font-bold tracking-wide uppercase cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
+                  >
+                    <span>Quero 1 Cartão</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                )}
+
+                <p className="text-xs font-mono-tech text-zinc-400 pt-0.5">
+                  InfinitePay | Compra Segura
+                </p>
+
+                {/* Botão de cadastro mantido conforme solicitado */}
+                <button
+                  type="button"
+                  onClick={() => setRequestModalOpen(true)}
+                  className="btn-luxury-secondary w-full inline-flex items-center justify-center gap-2 px-6 text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6]"
+                >
+                  <span>Solicitar meu cartão (Cadastro)</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </SpotlightSurface>
           </motion.div>
         </section>
       </main>
