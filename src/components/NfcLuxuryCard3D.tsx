@@ -3,7 +3,8 @@ import { motion } from 'motion/react';
 import { Wifi } from 'lucide-react';
 import { EASE_LUXURY } from '../data/reviewCardData';
 
-const AVALIEFACIL_IMAGE_SRC = '/assets/aistudio/avaliacard-main_e0c9a732.png';
+const AVALIEFACIL_IMAGE_SRC =
+  '/assets/aistudio/file_000000007520820e88a49d04d0575915_ab6e751f.png';
 
 export function NfcLuxuryCard3D() {
   const [tilt, setTilt] = useState({
