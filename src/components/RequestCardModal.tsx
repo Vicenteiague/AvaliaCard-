@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Check, Loader2, X } from 'lucide-react';
-import { CARD_FINISHES, EASE_LUXURY } from '../data/reviewCardData';
+import { EASE_LUXURY } from '../data/reviewCardData';
 
 interface RequestCardModalProps {
   open: boolean;
@@ -19,7 +19,6 @@ export function RequestCardModal({
   const [company, setCompany] = useState('');
   const [contactName, setContactName] = useState('');
   const [email, setEmail] = useState('');
-  const [finishId, setFinishId] = useState('obsidian');
   const [quantity, setQuantity] = useState('2');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
@@ -126,11 +125,7 @@ export function RequestCardModal({
                   Produto: <strong className="text-white">{displayProduct}</strong> ·
                   Empresa: <strong className="text-white">{company}</strong> ·
                   Quantidade:{' '}
-                  <strong className="text-white">{quantity} un.</strong> ·
-                  Acabamento:{' '}
-                  <strong className="text-white">
-                    {CARD_FINISHES.find((f) => f.id === finishId)?.name}
-                  </strong>
+                  <strong className="text-white">{quantity} un.</strong>
                 </p>
                 <button
                   type="button"
@@ -197,47 +192,24 @@ export function RequestCardModal({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label
-                      htmlFor="modal-finish"
-                      className="block text-xs font-medium text-zinc-300 mb-1.5"
-                    >
-                      Acabamento
-                    </label>
-                    <select
-                      id="modal-finish"
-                      value={finishId}
-                      onChange={(e) => setFinishId(e.target.value)}
-                      className="w-full min-h-[48px] rounded-xl border border-white/12 bg-[#050507] px-4 text-sm text-white focus:outline-none focus:border-[#3B82F6]"
-                    >
-                      {CARD_FINISHES.map((f) => (
-                        <option key={f.id} value={f.id}>
-                          {f.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="modal-qty"
-                      className="block text-xs font-medium text-zinc-300 mb-1.5"
-                    >
-                      Quantidade de cartões
-                    </label>
-                    <select
-                      id="modal-qty"
-                      value={quantity}
-                      onChange={(e) => setQuantity(e.target.value)}
-                      className="w-full min-h-[48px] rounded-xl border border-white/12 bg-[#050507] px-4 text-sm text-white focus:outline-none focus:border-[#3B82F6]"
-                    >
-                      <option value="1">1 cartão</option>
-                      <option value="2">2 cartões</option>
-                      <option value="5">5 cartões (equipe)</option>
-                      <option value="10">10+ cartões (unidades)</option>
-                    </select>
-                  </div>
+                <div>
+                  <label
+                    htmlFor="modal-qty"
+                    className="block text-xs font-medium text-zinc-300 mb-1.5"
+                  >
+                    Quantidade de cartões
+                  </label>
+                  <select
+                    id="modal-qty"
+                    value={quantity}
+                    onChange={(e) => setQuantity(e.target.value)}
+                    className="w-full min-h-[48px] rounded-xl border border-white/12 bg-[#050507] px-4 text-sm text-white focus:outline-none focus:border-[#3B82F6]"
+                  >
+                    <option value="1">1 cartão</option>
+                    <option value="2">2 cartões</option>
+                    <option value="5">5 cartões (equipe)</option>
+                    <option value="10">10+ cartões (unidades)</option>
+                  </select>
                 </div>
 
                 {errorMsg && (

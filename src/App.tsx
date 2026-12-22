@@ -33,6 +33,7 @@ import { CustomBrandStudio } from './components/CustomBrandStudio';
 import { RequestCardModal } from './components/RequestCardModal';
 import { FaqSection } from './components/FaqSection';
 import { LegalPage, type LegalPageType } from './components/LegalPage';
+import { WhatsAppFloat } from './components/WhatsAppFloat';
 
 function getPageFromHash(): 'home' | LegalPageType {
   const hash = window.location.hash.replace('#', '').toLowerCase();
@@ -1069,14 +1070,14 @@ export default function App() {
               <ul className="space-y-2.5 text-sm text-zinc-400">
                 <li>
                   <a
-                    href="mailto:startmktlocal@gmail.com"
+                    href="mailto:biositesai@gmail.com"
                     className="inline-flex items-center gap-2 text-zinc-200 hover:text-white transition-colors break-all"
                   >
                     <Mail
                       className="h-4 w-4 shrink-0 text-[#60A5FA]"
                       aria-hidden="true"
                     />
-                    <span>startmktlocal@gmail.com</span>
+                    <span>biositesai@gmail.com</span>
                   </a>
                 </li>
                 <li>
@@ -1162,6 +1163,8 @@ export default function App() {
         onClose={() => setRequestModalOpen(false)}
         productLabel={selectedProductLabel}
       />
+      {/* Botão flutuante do WhatsApp */}
+      <WhatsAppFloat />
     </div>
   );
 }

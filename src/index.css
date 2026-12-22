@@ -176,6 +176,22 @@
   -webkit-mask-composite: xor;
 }
 
+@keyframes whatsapp-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 200, 0, 1);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(0, 200, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 200, 0, 0);
+  }
+}
+
+.whatsapp-float {
+  animation: whatsapp-pulse 3s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

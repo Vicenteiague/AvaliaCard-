@@ -106,10 +106,10 @@ export function LegalPage({ page, onBack }: LegalPageProps) {
                   Em caso de dúvidas sobre pedidos, produção ou entrega, entre
                   em contato pelo e-mail{' '}
                   <a
-                    href="mailto:startmktlocal@gmail.com"
+                    href="mailto:biositesai@gmail.com"
                     className="text-[#60A5FA] hover:underline"
                   >
-                    startmktlocal@gmail.com
+                    biositesai@gmail.com
                   </a>{' '}
                   ou pelo WhatsApp{' '}
                   <a
@@ -173,10 +173,10 @@ export function LegalPage({ page, onBack }: LegalPageProps) {
                   Caso deseje corrigir ou solicitar a remoção dos seus dados de
                   contato, envie uma mensagem para{' '}
                   <a
-                    href="mailto:startmktlocal@gmail.com"
+                    href="mailto:biositesai@gmail.com"
                     className="text-[#60A5FA] hover:underline"
                   >
-                    startmktlocal@gmail.com
+                    biositesai@gmail.com
                   </a>{' '}
                   ou pelo WhatsApp{' '}
                   <a
