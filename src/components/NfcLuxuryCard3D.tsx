@@ -39,7 +39,7 @@ export function NfcLuxuryCard3D() {
       transition={{ duration: 0.9, delay: 0.2, ease: EASE_LUXURY }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative mx-auto w-full max-w-[330px] py-4 select-none"
+      className="relative mx-auto w-full max-w-[235px] sm:max-w-[330px] py-1 sm:py-4 select-none"
       style={{ perspective: '1200px' }}
     >
       {/* Aura difusa azul elétrico + dourado atrás do cartão */}

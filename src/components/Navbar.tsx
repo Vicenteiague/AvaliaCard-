@@ -5,9 +5,10 @@ import { EASE_LUXURY, NAV_LINKS } from '../data/reviewCardData';
 
 interface NavbarProps {
   onOpenRequest: () => void;
+  onNavigateHome?: (href?: string) => void;
 }
 
-export function Navbar({ onOpenRequest }: NavbarProps) {
+export function Navbar({ onOpenRequest, onNavigateHome }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -37,6 +38,12 @@ export function Navbar({ onOpenRequest }: NavbarProps) {
         {/* Logo elegante à esquerda */}
         <a
           href="#hero"
+          onClick={(e) => {
+            if (onNavigateHome) {
+              e.preventDefault();
+              onNavigateHome('#hero');
+            }
+          }}
           className="inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight text-[#F5F6FA] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6] rounded-lg"
         >
           <span
@@ -45,10 +52,7 @@ export function Navbar({ onOpenRequest }: NavbarProps) {
           >
             <Wifi className="h-4 w-4 rotate-90 text-[#E5C158]" />
           </span>
-          <span>
-            AvalieFacil{' '}
-            <span className="text-electric-gold font-bold">Card</span>
-          </span>
+          <span className="text-electric-gold font-bold">AvalieFacil</span>
         </a>
 
         {/* Links centralizados */}
@@ -60,6 +64,12 @@ export function Navbar({ onOpenRequest }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
+              onClick={(e) => {
+                if (onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome(link.href);
+                }
+              }}
               className="py-2 hover:text-white transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6] rounded-md"
             >
               {link.label}
@@ -112,7 +122,13 @@ export function Navbar({ onOpenRequest }: NavbarProps) {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => {
+                    setMobileOpen(false);
+                    if (onNavigateHome) {
+                      e.preventDefault();
+                      onNavigateHome(link.href);
+                    }
+                  }}
                   className="min-h-[48px] flex items-center justify-between px-4 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/[0.05] hover:text-white transition-colors"
                 >
                   <span>{link.label}</span>

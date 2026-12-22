@@ -1,12 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
   Check,
   Instagram,
-  Linkedin,
   Mail,
   MapPin,
+  MessageCircle,
   Palette,
   ShieldCheck,
   Smartphone,
@@ -31,6 +31,15 @@ import { SpotlightSurface } from './components/SpotlightSurface';
 import { SmartphoneDemo } from './components/SmartphoneDemo';
 import { CustomBrandStudio } from './components/CustomBrandStudio';
 import { RequestCardModal } from './components/RequestCardModal';
+import { FaqSection } from './components/FaqSection';
+import { LegalPage, type LegalPageType } from './components/LegalPage';
+
+function getPageFromHash(): 'home' | LegalPageType {
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  if (hash === 'termos') return 'termos';
+  if (hash === 'privacidade') return 'privacidade';
+  return 'home';
+}
 
 function renderBenefitIcon(icon: BenefitIconKey) {
   const cls = 'h-5 w-5 text-[#60A5FA]';
@@ -52,17 +61,75 @@ function renderBenefitIcon(icon: BenefitIconKey) {
 
 export default function App() {
   const [requestModalOpen, setRequestModalOpen] = useState<boolean>(false);
+  const [selectedProductLabel, setSelectedProductLabel] = useState<string>(
+    'AvalieFacil — R$ 89,00',
+  );
+  const [activePage, setActivePage] = useState<'home' | LegalPageType>(() =>
+    typeof window !== 'undefined' ? getPageFromHash() : 'home',
+  );
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = getPageFromHash();
+      setActivePage(next);
+      if (next !== 'home') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const openRequestModal = (productLabel = 'AvalieFacil — R$ 89,00') => {
+    setSelectedProductLabel(productLabel);
+    setRequestModalOpen(true);
+  };
+
+  const openLegalPage = (page: LegalPageType) => {
+    setActivePage(page);
+    window.location.hash = page;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateHome = (href?: string) => {
+    const targetId = href?.replace('#', '');
+    if (activePage !== 'home') {
+      setActivePage('home');
+      if (targetId && targetId !== 'hero') {
+        window.history.replaceState(null, '', `#${targetId}`);
+        window.setTimeout(() => {
+          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      } else {
+        window.history.replaceState(null, '', window.location.pathname);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    if (targetId && targetId !== 'hero') {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
     <div className="editorial-grain min-h-screen bg-[#050507] text-[#F5F6FA] relative overflow-x-hidden">
       {/* 1. NAVBAR */}
-      <Navbar onOpenRequest={() => setRequestModalOpen(true)} />
+      <Navbar
+        onOpenRequest={() => openRequestModal('AvalieFacil — R$ 89,00')}
+        onNavigateHome={navigateHome}
+      />
 
+      {activePage !== 'home' ? (
+        <LegalPage page={activePage} onBack={() => navigateHome()} />
+      ) : (
       <main>
-        {/* 2. HERO SECTION (~100vh) */}
+        {/* 2. HERO SECTION */}
         <section
           id="hero"
-          className="relative min-h-screen pt-28 pb-16 lg:pt-32 lg:pb-20 flex items-center overflow-hidden"
+          className="relative pt-20 pb-10 sm:pt-24 sm:pb-14 lg:min-h-screen lg:pt-28 lg:pb-20 flex items-start lg:items-center overflow-hidden"
         >
           {/* Grade espacial e luz ambiente */}
           <div
@@ -78,19 +145,19 @@ export default function App() {
             }}
           />
 
-          <div className="relative z-10 w-full max-w-[1280px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             <div className="lg:col-span-7 text-left">
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: EASE_LUXURY }}
-                className="mb-6 inline-block overflow-hidden rounded-2xl border border-white/10 bg-black px-4 pt-2 shadow-[0_14px_36px_-12px_rgba(0,0,0,0.8)]"
+                className="mb-3.5 sm:mb-6 w-[156px] sm:w-[225px] aspect-[100/68] overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_14px_36px_-12px_rgba(0,0,0,0.8)]"
               >
                 <img
                   src="/assets/aistudio/file_00000000c094820ea718e05b6a4a67ff_9672c6b7.png"
-                  alt="Logo AvalieFacil — cartão de avaliações do Google"
+                  alt="AvalieFacil — cartão de avaliações do Google"
                   referrerPolicy="no-referrer"
-                  className="block w-[220px] sm:w-[255px] h-auto object-contain -mb-[24%]"
+                  className="block w-full h-full object-cover object-top"
                 />
               </motion.div>
 
@@ -99,13 +166,13 @@ export default function App() {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.65, ease: EASE_LUXURY }}
-                  className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 mb-7 backdrop-blur-md"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 sm:px-4 sm:py-2 mb-3.5 sm:mb-6 backdrop-blur-md"
                 >
                   <span
                     aria-hidden="true"
                     className="h-2 w-2 rounded-full bg-[#D4AF37]"
                   />
-                  <span className="text-xs font-medium tracking-wide text-zinc-200">
+                  <span className="text-[11px] sm:text-xs font-medium tracking-wide text-zinc-200">
                     A nova experiência em avaliações
                   </span>
                 </motion.div>
@@ -115,8 +182,8 @@ export default function App() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.08, ease: EASE_LUXURY }}
-                className="font-bold tracking-[-0.035em] leading-[1.06] text-[#F5F6FA] mb-6"
-                style={{ fontSize: 'clamp(2.35rem, 4.6vw, 4.1rem)' }}
+                className="font-bold tracking-[-0.035em] leading-[1.06] text-[#F5F6FA] mb-3.5 sm:mb-6"
+                style={{ fontSize: 'clamp(1.85rem, 4.6vw, 4.1rem)' }}
               >
                 Avaliações no Google com{' '}
                 <span className="text-electric-gold">um toque de presença</span>{' '}
@@ -127,9 +194,9 @@ export default function App() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.16, ease: EASE_LUXURY }}
-                className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-xl mb-9"
+                className="text-sm sm:text-lg leading-relaxed text-zinc-300 max-w-xl mb-5 sm:mb-9"
               >
-                Com o AvalieFacil Card físico ou digital, seu cliente aproxima o
+                Com o AvalieFacil físico ou digital, seu cliente aproxima o
                 celular, abre o perfil da empresa no Google e deixa uma
                 avaliação em poucos segundos.
               </motion.p>
@@ -138,11 +205,11 @@ export default function App() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.24, ease: EASE_LUXURY }}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4"
               >
                 <button
                   type="button"
-                  onClick={() => setRequestModalOpen(true)}
+                  onClick={() => openRequestModal('AvalieFacil — R$ 89,00')}
                   className="btn-luxury-primary inline-flex items-center justify-center gap-2.5 px-7 text-sm sm:text-base font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
                 >
                   <span>Quero meu cartão</span>
@@ -418,11 +485,11 @@ export default function App() {
                 style={{ fontSize: 'clamp(1.85rem, 3.4vw, 3rem)' }}
               >
                 Por que substituir métodos tradicionais pelo{' '}
-                <span className="text-electric-gold">Google Review Card</span>
+                <span className="text-electric-gold">AvalieFacil</span>
               </h2>
               <p className="text-base leading-relaxed text-zinc-400">
-                Compare velocidade, taxa de conclusão e percepção de marca em
-                relação às abordagens comuns.
+                Compare velocidade, praticidade e percepção de marca em relação
+                às abordagens comuns.
               </p>
             </motion.div>
 
@@ -431,7 +498,7 @@ export default function App() {
               <table className="w-full text-left border-collapse text-sm">
                 <caption className="sr-only">
                   Comparação entre solicitação verbal, impressos em papel, QR
-                  Code simples e Cartão Google Review
+                  Code simples e AvalieFacil
                 </caption>
                 <thead>
                   <tr className="border-b border-white/[0.08]">
@@ -459,7 +526,7 @@ export default function App() {
                           className="h-4 w-4 rotate-90 text-[#E5C158]"
                           aria-hidden="true"
                         />
-                        <span>Cartão Google Review</span>
+                        <span>AvalieFacil</span>
                       </span>
                     </th>
                   </tr>
@@ -482,7 +549,7 @@ export default function App() {
                             className="h-4 w-4 text-[#E5C158] shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
-                          <span>{row.googleReviewCard}</span>
+                          <span>{row.avalieFacil}</span>
                         </span>
                       </td>
                     </tr>
@@ -513,9 +580,9 @@ export default function App() {
                     </div>
                     <div className="rounded-xl border border-[#3B82F6]/35 bg-[#3B82F6]/10 p-3 text-[#F5F6FA]">
                       <span className="block font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#E5C158] mb-1">
-                        Cartão Google Review
+                        AvalieFacil
                       </span>
-                      <span className="font-medium">{row.googleReviewCard}</span>
+                      <span className="font-medium">{row.avalieFacil}</span>
                     </div>
                   </div>
                 </SpotlightSurface>
@@ -637,133 +704,257 @@ export default function App() {
               <span className="text-electric-gold">reputação.</span>
             </h2>
 
-            {/* Card de Preço inspirado na referência */}
-            <SpotlightSurface
-              featured
-              className="mx-auto max-w-[440px] p-8 sm:p-10 text-center"
-            >
-              <h3 className="font-bold tracking-[-0.02em] text-xl sm:text-2xl uppercase text-[#F5F6FA] leading-snug">
-                Quero o Meu
-                <br />
-                Review Card
-              </h3>
+            {/* Cards de Preço: AvalieFacil + Plaquinha de Balcão */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch max-w-4xl mx-auto">
+              {/* Card 1: AvalieFacil (R$ 89,00 — checkout InfinitePay + cadastro mantidos) */}
+              <SpotlightSurface
+                featured
+                className="flex flex-col justify-between p-8 sm:p-10 text-center"
+              >
+                <div>
+                  <h3 className="font-bold tracking-[-0.02em] text-xl sm:text-2xl uppercase text-[#F5F6FA] leading-snug">
+                    Quero o Meu
+                    <br />
+                    AvalieFacil
+                  </h3>
 
-              <p className="mt-7 font-mono-tech text-xs uppercase tracking-[0.2em] text-zinc-300">
-                1 Unidade
-              </p>
+                  <p className="mt-7 font-mono-tech text-xs uppercase tracking-[0.2em] text-zinc-300">
+                    1 Unidade
+                  </p>
 
-              <div className="mt-2 flex items-baseline justify-center gap-0.5 tabular-nums">
-                <span className="text-5xl sm:text-6xl font-bold tracking-tight text-[#D4AF37]">
-                  R$89
-                </span>
-                <span className="text-2xl sm:text-3xl font-bold text-[#D4AF37]">
-                  ,00
-                </span>
-              </div>
+                  <div className="mt-2 flex items-baseline justify-center gap-0.5 tabular-nums">
+                    <span className="text-5xl sm:text-6xl font-bold tracking-tight text-[#D4AF37]">
+                      R$89
+                    </span>
+                    <span className="text-2xl sm:text-3xl font-bold text-[#D4AF37]">
+                      ,00
+                    </span>
+                  </div>
 
-              <p className="mt-4 text-sm text-zinc-300 leading-relaxed max-w-[260px] mx-auto">
-                Leve apenas uma unidade pelo valor normal
-              </p>
+                  <p className="mt-4 text-sm text-zinc-300 leading-relaxed max-w-[260px] mx-auto">
+                    Leve apenas uma unidade pelo valor normal
+                  </p>
 
-              <div className="mt-6 inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.05] px-6 py-2.5 text-sm font-medium text-[#E5C158]">
-                Frete Grátis
-              </div>
+                  <div className="mt-6 inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.05] px-6 py-2.5 text-sm font-medium text-[#E5C158]">
+                    Frete Grátis
+                  </div>
 
-              <div className="mt-7 grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-6 text-left">
-                <div className="flex items-center justify-center gap-2.5 text-xs text-zinc-200">
-                  <Truck
-                    className="h-4 w-4 shrink-0 text-[#D4AF37]"
-                    aria-hidden="true"
-                  />
-                  <span className="leading-tight">Entrega rápida</span>
+                  <div className="mt-7 grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-6 text-left">
+                    <div className="flex items-center justify-center gap-2.5 text-xs text-zinc-200">
+                      <Truck
+                        className="h-4 w-4 shrink-0 text-[#D4AF37]"
+                        aria-hidden="true"
+                      />
+                      <span className="leading-tight">Entrega rápida</span>
+                    </div>
+                    <div className="flex items-center justify-center gap-2.5 text-xs text-zinc-200">
+                      <ShieldCheck
+                        className="h-4 w-4 shrink-0 text-[#60A5FA]"
+                        aria-hidden="true"
+                      />
+                      <span className="leading-tight">Compra segura</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-center justify-center gap-2.5 text-xs text-zinc-200">
-                  <ShieldCheck
-                    className="h-4 w-4 shrink-0 text-[#60A5FA]"
-                    aria-hidden="true"
-                  />
-                  <span className="leading-tight">Compra segura</span>
-                </div>
-              </div>
 
-              <div className="mt-7 space-y-3">
-                {INFINITEPAY_CHECKOUT_URL.startsWith('http') ? (
-                  <a
-                    href={INFINITEPAY_CHECKOUT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-luxury-primary w-full inline-flex items-center justify-center gap-2 px-6 text-sm sm:text-base font-bold tracking-wide uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
-                  >
-                    <span>Quero 1 Cartão</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                ) : (
+                <div className="mt-7 space-y-3">
+                  {INFINITEPAY_CHECKOUT_URL.startsWith('http') ? (
+                    <a
+                      href={INFINITEPAY_CHECKOUT_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-luxury-primary w-full inline-flex items-center justify-center gap-2 px-6 text-sm sm:text-base font-bold tracking-wide uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
+                    >
+                      <span>Quero 1 Cartão</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => openRequestModal('AvalieFacil — R$ 89,00')}
+                      className="btn-luxury-primary w-full inline-flex items-center justify-center gap-2 px-6 text-sm sm:text-base font-bold tracking-wide uppercase cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
+                    >
+                      <span>Quero 1 Cartão</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  )}
+
+                  <p className="text-xs font-mono-tech text-zinc-400 pt-0.5">
+                    InfinitePay | Compra Segura
+                  </p>
+
+                  {/* Botão de cadastro mantido conforme solicitado */}
                   <button
                     type="button"
-                    onClick={() => setRequestModalOpen(true)}
-                    className="btn-luxury-primary w-full inline-flex items-center justify-center gap-2 px-6 text-sm sm:text-base font-bold tracking-wide uppercase cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
+                    onClick={() => openRequestModal('AvalieFacil — R$ 89,00')}
+                    className="btn-luxury-secondary w-full inline-flex items-center justify-center gap-2 px-6 text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6]"
                   >
-                    <span>Quero 1 Cartão</span>
+                    <span>Solicitar meu cartão (Cadastro)</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
-                )}
+                </div>
+              </SpotlightSurface>
 
-                <p className="text-xs font-mono-tech text-zinc-400 pt-0.5">
-                  InfinitePay | Compra Segura
-                </p>
+              {/* Card 2: Plaquinha de Balcão (R$ 79,00) */}
+              <SpotlightSurface className="flex flex-col justify-between p-8 sm:p-10 text-center">
+                <div>
+                  <h3 className="font-bold tracking-[-0.02em] text-xl sm:text-2xl uppercase text-[#F5F6FA] leading-snug">
+                    Plaquinha de
+                    <br />
+                    Balcão
+                  </h3>
 
-                {/* Botão de cadastro mantido conforme solicitado */}
-                <button
-                  type="button"
-                  onClick={() => setRequestModalOpen(true)}
-                  className="btn-luxury-secondary w-full inline-flex items-center justify-center gap-2 px-6 text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6]"
-                >
-                  <span>Solicitar meu cartão (Cadastro)</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-            </SpotlightSurface>
+                  <div className="mt-5 mx-auto w-[148px] aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-[#040406] shadow-[0_18px_40px_-14px_rgba(0,0,0,0.85)]">
+                    <img
+                      src="/assets/aistudio/plaquinha-google_56172706.png"
+                      alt="AvalieFacil — Plaquinha de Balcão com NFC e QR Code"
+                      referrerPolicy="no-referrer"
+                      className="block w-full h-full object-cover"
+                    />
+                  </div>
+
+                  <p className="mt-5 font-mono-tech text-xs uppercase tracking-[0.2em] text-zinc-300">
+                    1 Unidade
+                  </p>
+
+                  <div className="mt-2 flex items-baseline justify-center gap-0.5 tabular-nums">
+                    <span className="text-5xl sm:text-6xl font-bold tracking-tight text-[#D4AF37]">
+                      R$79
+                    </span>
+                    <span className="text-2xl sm:text-3xl font-bold text-[#D4AF37]">
+                      ,00
+                    </span>
+                  </div>
+
+                  <p className="mt-4 text-sm text-zinc-300 leading-relaxed max-w-[270px] mx-auto">
+                    Fica no balcão de atendimento, NFC + QR Code, frete grátis
+                  </p>
+
+                  <div className="mt-5 inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.05] px-6 py-2 text-sm font-medium text-[#E5C158]">
+                    Frete Grátis
+                  </div>
+
+                  <div className="mt-6 grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-5 text-left">
+                    <div className="flex items-center justify-center gap-2.5 text-xs text-zinc-200">
+                      <Truck
+                        className="h-4 w-4 shrink-0 text-[#D4AF37]"
+                        aria-hidden="true"
+                      />
+                      <span className="leading-tight">Entrega rápida</span>
+                    </div>
+                    <div className="flex items-center justify-center gap-2.5 text-xs text-zinc-200">
+                      <ShieldCheck
+                        className="h-4 w-4 shrink-0 text-[#60A5FA]"
+                        aria-hidden="true"
+                      />
+                      <span className="leading-tight">Compra segura</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-7">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openRequestModal('Plaquinha de Balcão — R$ 79,00')
+                    }
+                    className="btn-luxury-primary w-full inline-flex items-center justify-center gap-2 px-6 text-sm sm:text-base font-bold tracking-wide uppercase cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
+                  >
+                    <span>Solicitar minha plaquinha</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </SpotlightSurface>
+            </div>
           </motion.div>
         </section>
-      </main>
 
-      {/* 11. FOOTER (Fundo quase preto, 4 colunas, redes sociais, links legais, ano automático) */}
+        {/* BLOCO INFORMATIVO / SEO (sem promessas exageradas) */}
+        <section
+          id="sobre-cartao"
+          className="py-[64px] lg:py-[96px] px-6 lg:px-12 border-t border-white/[0.08] bg-[#07080C]"
+        >
+          <div className="max-w-4xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.7, ease: EASE_LUXURY }}
+              className="rounded-[24px] border border-white/[0.08] bg-[#0A0B10]/90 p-7 sm:p-10 space-y-5"
+            >
+              <p className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#60A5FA]">
+                Como funciona na prática
+              </p>
+              <h2
+                className="font-bold tracking-[-0.03em] leading-[1.12] text-[#F5F6FA]"
+                style={{ fontSize: 'clamp(1.55rem, 2.8vw, 2.25rem)' }}
+              >
+                O que é o cartão de avaliação do Google com NFC e QR Code?
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
+                O <strong className="text-white">AvalieFacil</strong> é um
+                cartão físico — também disponível no formato plaquinha de balcão
+                — com chip NFC interno e QR Code impresso. Ele é configurado com
+                o link direto de avaliações do seu{' '}
+                <strong className="text-white">
+                  Perfil da Empresa no Google
+                </strong>{' '}
+                (antigo Google Meu Negócio).
+              </p>
+              <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
+                Ao finalizar um atendimento, basta o cliente aproximar o
+                smartphone ou apontar a câmera para o QR Code. O link abre na
+                hora a página oficial de avaliação da sua empresa no Google, sem
+                precisar pesquisar o nome do local nem instalar aplicativos.
+              </p>
+              <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
+                É indicado para negócios que atendem clientes presencialmente,
+                como{' '}
+                <strong className="text-white">
+                  restaurantes, barbearias, clínicas, lojas e prestadores de
+                  serviço
+                </strong>
+                , facilitando o pedido de avaliações honestas e espontâneas.
+              </p>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* FAQ & POLÍTICAS DO GOOGLE */}
+        <FaqSection />
+      </main>
+      )}
+
+      {/* 11. FOOTER */}
       <footer className="bg-[#030304] border-t border-white/[0.08] py-16 lg:py-20 px-6 lg:px-12">
         <div className="max-w-[1280px] mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-white/[0.08]">
             {/* Coluna 1: Marca */}
             <div className="space-y-4">
-              <a
-                href="#hero"
-                className="inline-flex items-center gap-2.5 text-lg font-semibold text-[#F5F6FA]"
+              <button
+                type="button"
+                onClick={() => navigateHome()}
+                className="inline-flex items-center gap-2.5 text-lg font-semibold text-[#F5F6FA] cursor-pointer"
               >
                 <Wifi
                   className="h-4 w-4 rotate-90 text-[#E5C158]"
                   aria-hidden="true"
                 />
-                <span>
-                  Google Review{' '}
-                  <span className="text-electric-gold font-bold">Card</span>
-                </span>
-              </a>
+                <span className="text-electric-gold font-bold">AvalieFacil</span>
+              </button>
               <p className="text-sm leading-relaxed text-zinc-400">
-                Cartões físicos e digitais com NFC e QR Code para ampliar a
-                prova social de empresas no Google com elegância.
+                Cartões e plaquinhas de balcão com NFC e QR Code para abrir o
+                link de avaliações do Perfil da Empresa no Google.
               </p>
               <div className="flex items-center gap-3 pt-1">
                 <a
-                  href="#hero"
-                  aria-label="Instagram"
+                  href="https://instagram.com/avaliafacilcardpp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram AvalieFacil"
                   className="h-11 w-11 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
                 >
                   <Instagram className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href="#hero"
-                  aria-label="LinkedIn"
-                  className="h-11 w-11 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
-                >
-                  <Linkedin className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -777,6 +968,10 @@ export default function App() {
                 <li>
                   <a
                     href="#como-funciona"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateHome('#como-funciona');
+                    }}
                     className="hover:text-white transition-colors"
                   >
                     Como funciona
@@ -785,6 +980,10 @@ export default function App() {
                 <li>
                   <a
                     href="#demonstracao"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateHome('#demonstracao');
+                    }}
                     className="hover:text-white transition-colors"
                   >
                     Demonstração NFC
@@ -793,6 +992,10 @@ export default function App() {
                 <li>
                   <a
                     href="#personalizacao"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateHome('#personalizacao');
+                    }}
                     className="hover:text-white transition-colors"
                   >
                     Personalização da marca
@@ -801,6 +1004,10 @@ export default function App() {
                 <li>
                   <a
                     href="#comparacao"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateHome('#comparacao');
+                    }}
                     className="hover:text-white transition-colors"
                   >
                     Comparação
@@ -818,6 +1025,10 @@ export default function App() {
                 <li>
                   <a
                     href="#beneficios"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateHome('#beneficios');
+                    }}
                     className="hover:text-white transition-colors"
                   >
                     Benefícios
@@ -825,17 +1036,23 @@ export default function App() {
                 </li>
                 <li>
                   <a
-                    href="#depoimentos"
+                    href="#faq"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateHome('#faq');
+                    }}
                     className="hover:text-white transition-colors"
                   >
-                    Exemplos de uso
+                    Perguntas frequentes
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://support.google.com/contributionpolicy/answer/7400114"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="#politicas-google"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateHome('#politicas-google');
+                    }}
                     className="hover:text-white transition-colors"
                   >
                     Políticas do Google
@@ -851,47 +1068,87 @@ export default function App() {
               </h3>
               <ul className="space-y-2.5 text-sm text-zinc-400">
                 <li>
+                  <a
+                    href="mailto:startmktlocal@gmail.com"
+                    className="inline-flex items-center gap-2 text-zinc-200 hover:text-white transition-colors break-all"
+                  >
+                    <Mail
+                      className="h-4 w-4 shrink-0 text-[#60A5FA]"
+                      aria-hidden="true"
+                    />
+                    <span>startmktlocal@gmail.com</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://wa.me/5567993174612"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-zinc-200 hover:text-white transition-colors"
+                  >
+                    <MessageCircle
+                      className="h-4 w-4 shrink-0 text-[#E5C158]"
+                      aria-hidden="true"
+                    />
+                    <span>(67) 99317-4612</span>
+                  </a>
+                </li>
+                <li>
                   <button
                     type="button"
-                    onClick={() => setRequestModalOpen(true)}
-                    className="inline-flex items-center gap-2 text-zinc-200 hover:text-white transition-colors cursor-pointer"
+                    onClick={() => openRequestModal('AvalieFacil — R$ 89,00')}
+                    className="text-zinc-300 hover:text-white transition-colors cursor-pointer"
                   >
-                    <Mail className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
-                    <span>Solicitar orçamento</span>
+                    Solicitar orçamento
                   </button>
                 </li>
                 <li className="text-xs text-zinc-500">
                   Atendimento comercial em todo o Brasil
                 </li>
-                <li className="text-xs text-zinc-500">
-                  Configuração NFC + QR Code inclusa
-                </li>
+                <li className="text-xs text-zinc-500">CNPJ: [CNPJ]</li>
               </ul>
             </div>
           </div>
 
           <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-            <p>
-              © {new Date().getFullYear()} Google Review Card. Todos os direitos
-              reservados.
-            </p>
+            <p>© 2026 AvalieFacil. Todos os direitos reservados.</p>
             <p className="text-zinc-400">
-              Feito por <strong className="font-semibold text-[#F5F6FA]">BiositesAi</strong> com ♥️{' '}
-              <span aria-hidden="true" className="mx-1.5 text-zinc-600">·</span>{' '}
+              Feito por{' '}
+              <strong className="font-semibold text-[#F5F6FA]">
+                BiositesAi
+              </strong>{' '}
+              com ♥️{' '}
+              <span aria-hidden="true" className="mx-1.5 text-zinc-600">
+                ·
+              </span>{' '}
               <a
                 href="https://wa.me/5567993174612"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-mono-tech text-zinc-300 hover:text-white transition-colors"
               >
-                67993174612
+                (67) 99317-4612
               </a>
             </p>
             <div className="flex items-center gap-6">
-              <a href="#hero" className="hover:text-zinc-300 transition-colors">
+              <a
+                href="#termos"
+                onClick={(e) => {
+                  e.preventDefault();
+                  openLegalPage('termos');
+                }}
+                className="hover:text-zinc-300 transition-colors"
+              >
                 Termos de Uso
               </a>
-              <a href="#hero" className="hover:text-zinc-300 transition-colors">
+              <a
+                href="#privacidade"
+                onClick={(e) => {
+                  e.preventDefault();
+                  openLegalPage('privacidade');
+                }}
+                className="hover:text-zinc-300 transition-colors"
+              >
                 Privacidade
               </a>
             </div>
@@ -903,6 +1160,7 @@ export default function App() {
       <RequestCardModal
         open={requestModalOpen}
         onClose={() => setRequestModalOpen(false)}
+        productLabel={selectedProductLabel}
       />
     </div>
   );

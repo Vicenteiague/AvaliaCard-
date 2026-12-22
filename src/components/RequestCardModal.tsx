@@ -6,9 +6,16 @@ import { CARD_FINISHES, EASE_LUXURY } from '../data/reviewCardData';
 interface RequestCardModalProps {
   open: boolean;
   onClose: () => void;
+  productLabel?: string;
 }
 
-export function RequestCardModal({ open, onClose }: RequestCardModalProps) {
+export function RequestCardModal({
+  open,
+  onClose,
+  productLabel,
+}: RequestCardModalProps) {
+  const isPlaquinha = Boolean(productLabel?.toLowerCase().includes('plaquinha'));
+  const displayProduct = productLabel || 'AvalieFacil — R$ 89,00';
   const [company, setCompany] = useState('');
   const [contactName, setContactName] = useState('');
   const [email, setEmail] = useState('');
@@ -91,11 +98,13 @@ export function RequestCardModal({ open, onClose }: RequestCardModalProps) {
               id="request-modal-title"
               className="text-2xl font-bold tracking-tight text-[#F5F6FA] pr-10"
             >
-              Solicitar Google Review Card
+              {isPlaquinha ? 'Solicitar Plaquinha de Balcão' : 'Solicitar AvalieFacil'}
             </h2>
             <p className="text-sm text-zinc-400 mt-1.5 mb-6">
-              Informe os dados da sua empresa para configurarmos seu cartão NFC
-              e QR Code sob medida.
+              Produto selecionado:{' '}
+              <strong className="text-zinc-200">{displayProduct}</strong>. Informe
+              os dados da sua empresa para configurarmos seu NFC e QR Code sob
+              medida.
             </p>
 
             {status === 'success' ? (
@@ -114,6 +123,7 @@ export function RequestCardModal({ open, onClose }: RequestCardModalProps) {
                   </div>
                 </div>
                 <p className="text-sm text-zinc-300 leading-relaxed">
+                  Produto: <strong className="text-white">{displayProduct}</strong> ·
                   Empresa: <strong className="text-white">{company}</strong> ·
                   Quantidade:{' '}
                   <strong className="text-white">{quantity} un.</strong> ·
@@ -254,7 +264,11 @@ export function RequestCardModal({ open, onClose }: RequestCardModalProps) {
                     </>
                   ) : (
                     <>
-                      <span>Solicitar meu cartão</span>
+                      <span>
+                        {isPlaquinha
+                          ? 'Solicitar minha plaquinha'
+                          : 'Solicitar meu cartão'}
+                      </span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </>
                   )}

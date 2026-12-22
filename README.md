@@ -1,6 +1,6 @@
-# Google Review Card — Landing Page
+# AvalieFacil — Landing Page
 
-Landing page desenvolvida em **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion (`motion`)** e **Lucide React** para apresentar o **Google Review Card** (cartão físico e digital com tecnologia NFC e QR Code para coleta de avaliações no Google).
+Landing page desenvolvida em **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion (`motion`)** e **Lucide React** para apresentar o **AvalieFacil** (cartão e plaquinha de balcão com tecnologia NFC e QR Code para avaliações no Google).
 
 ## Stack Utilizada
 

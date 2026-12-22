@@ -13,7 +13,7 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: 'Como funciona', href: '#como-funciona' },
   { label: 'Benefícios', href: '#beneficios' },
   { label: 'Demonstração', href: '#demonstracao' },
-  { label: 'Depoimentos', href: '#depoimentos' },
+  { label: 'FAQ', href: '#faq' },
 ];
 
 export interface SocialMetric {
@@ -24,9 +24,9 @@ export interface SocialMetric {
 
 export const SOCIAL_METRICS: SocialMetric[] = [
   {
-    value: '+3x',
-    label: 'Mais avaliações',
-    detail: 'conversão presencial no momento do atendimento',
+    value: 'NFC + QR',
+    label: 'Acesso direto',
+    detail: 'abre o link de avaliação no momento do atendimento',
   },
   {
     value: '< 5s',
@@ -107,9 +107,9 @@ export const BENEFITS_LIST: BenefitItem[] = [
   {
     id: 'posicionamento-local',
     icon: 'mapPin',
-    title: 'Melhor posicionamento local',
+    title: 'Presença ativa no Google',
     description:
-      'Perfis ativos com fluxo constante de avaliações ganham mais relevância e visibilidade orgânica nas buscas locais.',
+      'Ajuda seu Perfil da Empresa no Google a receber avaliações recentes e honestas de clientes que visitam o seu negócio.',
     meta: 'Google Maps & Busca',
   },
   {
@@ -217,7 +217,7 @@ export interface ComparisonRow {
   verbal: string;
   printed: string;
   simpleQr: string;
-  googleReviewCard: string;
+  avalieFacil: string;
 }
 
 export const COMPARISON_ROWS: ComparisonRow[] = [
@@ -226,36 +226,73 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
     verbal: 'Cliente precisa digitar e buscar o nome no mapa',
     printed: 'Depende de digitar URL ou procurar depois',
     simpleQr: 'Exige abrir câmera e enquadrar em boa luz',
-    googleReviewCard: 'Aproximação NFC em 1 toque + QR de respaldo',
+    avalieFacil: 'Aproximação NFC em 1 toque + QR de respaldo',
   },
   {
     criterion: 'Taxa de conclusão',
     verbal: 'Baixa (cliente esquece após sair do local)',
     printed: 'Muito baixa (papel é descartado ou perdido)',
     simpleQr: 'Moderada (funciona apenas por câmera)',
-    googleReviewCard: 'Alta (ação imediata junto ao atendente)',
+    avalieFacil: 'Prática e imediata junto ao atendimento',
   },
   {
     criterion: 'Percepção da marca',
     verbal: 'Informal e repetitivo para a equipe',
-    verbal_note: undefined,
     printed: 'Visual genérico e desgaste rápido',
     simpleQr: 'Comum, sem apelo de exclusividade',
-    googleReviewCard: 'Premium, tátil e personalizado com sua marca',
-  } as ComparisonRow,
+    avalieFacil: 'Premium, tátil e personalizado com sua marca',
+  },
   {
     criterion: 'Durabilidade & reutilização',
     verbal: 'Depende de memória da equipe',
     printed: 'Reimpressão constante a cada desgaste',
     simpleQr: 'Adesivos descolam ou riscam com o tempo',
-    googleReviewCard: 'Cartão rígido de longa duração e uso ilimitado',
+    avalieFacil: 'Cartão rígido de longa duração e uso ilimitado',
   },
   {
     criterion: 'Experiência no celular',
     verbal: '4 a 6 passos até encontrar a tela de nota',
     printed: '3 a 5 passos manuais no navegador',
     simpleQr: '2 passos via leitor de câmera',
-    googleReviewCard: '1 toque por aproximação direto na tela de avaliação',
+    avalieFacil: '1 toque por aproximação direto na tela de avaliação',
+  },
+];
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: 'Como funciona o AvalieFacil?',
+    answer:
+      'O cartão e a plaquinha já vêm configurados com o link oficial de avaliações do seu Perfil da Empresa no Google. Basta o cliente aproximar o celular (via NFC) ou apontar a câmera para o QR Code para abrir diretamente a página de avaliação.',
+  },
+  {
+    question: 'Precisa de aplicativo?',
+    answer:
+      'Não. O link abre diretamente no navegador ou no aplicativo do Google/Google Maps já instalado no aparelho, sem exigir que o cliente baixe nada.',
+  },
+  {
+    question: 'Funciona em qualquer celular?',
+    answer:
+      'Sim. A maioria dos smartphones Android e iPhone modernos lê a tecnologia NFC por aproximação. Para aparelhos sem NFC ou com o recurso desativado, o QR Code impresso garante o mesmo acesso rápido pela câmera.',
+  },
+  {
+    question: 'Qual o prazo de produção e entrega?',
+    answer:
+      'Após a confirmação do pedido e o envio do link da sua empresa no Google, o prazo de produção e configuração é de 24 horas úteis. A entrega é feita pelos Correios com frete grátis para todo o Brasil.',
+  },
+  {
+    question: 'Tem mensalidade?',
+    answer:
+      'Não. Você paga apenas uma vez pelo cartão ou plaquinha, sem taxas mensais nem assinatura.',
+  },
+  {
+    question: 'O cartão garante nota 5 estrelas ou melhor posição no Google?',
+    answer:
+      'Não. O AvalieFacil apenas facilita o pedido de uma avaliação honesta e espontânea. Não garantimos nota máxima nem posicionamento nas buscas do Google, e recomendamos nunca oferecer brindes ou recompensas em troca de avaliações.',
   },
 ];
 

@@ -70,7 +70,7 @@ export function SmartphoneDemo() {
               className="pointer-events-none relative z-0 mx-auto mb-[-58px] w-[220px] rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-br from-[#141724] to-[#08090D] p-4 shadow-2xl"
             >
               <div className="flex items-center justify-between text-[10px] font-mono-tech text-zinc-400">
-                <span>GOOGLE REVIEW CARD</span>
+                <span>AVALIEFACIL</span>
                 <Wifi className="h-3.5 w-3.5 rotate-90 text-[#60A5FA]" />
               </div>
               <div className="mt-3 flex items-center justify-between">
@@ -191,7 +191,7 @@ export function SmartphoneDemo() {
                           transition={{ duration: 0.3 }}
                           className="text-xs text-zinc-400 leading-relaxed"
                         >
-                          Aproximando o Google Review Card do leitor NFC do
+                          Aproximando o AvalieFacil do leitor NFC do
                           aparelho...
                         </motion.p>
                       )}
